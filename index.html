@@ -1,476 +1,622 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Muhammad Nizakat — Résumé</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --ink:#1E2321;
-    --ink-soft:#4A5450;
-    --muted:#767F79;
-    --paper:#F6F5F0;
-    --paper-edge:#E4E1D8;
-    --accent:#2E5A4C;
-    --accent-soft:#7C9A8F;
-    --backdrop-1:#12181A;
-    --backdrop-2:#1E2A27;
-    --backdrop-3:#26332E;
-  }
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Nizakat — Résumé</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1e2321;
+        --ink-soft: #4a5450;
+        --muted: #767f79;
+        --paper: #f6f5f0;
+        --paper-edge: #e4e1d8;
+        --accent: #2e5a4c;
+        --accent-soft: #7c9a8f;
+        --backdrop-1: #12181a;
+        --backdrop-2: #1e2a27;
+        --backdrop-3: #26332e;
+      }
 
-  *{box-sizing:border-box;}
-  html{-webkit-font-smoothing:antialiased;}
-  body{
-    margin:0;
-    min-height:100vh;
-    font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;
-    color:var(--ink);
-    display:flex;
-    justify-content:center;
-    align-items:flex-start;
-    padding:64px 20px 96px;
-    position:relative;
-    overflow-x:hidden;
-  }
+      * {
+        box-sizing: border-box;
+      }
+      html {
+        -webkit-font-smoothing: antialiased;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family:
+          "Inter",
+          -apple-system,
+          BlinkMacSystemFont,
+          sans-serif;
+        color: var(--ink);
+        display: block;
+        padding: 0;
+        position: relative;
+        overflow-x: hidden;
+      }
 
-  .backdrop{
-    position:fixed;
-    inset:0;
-    z-index:-1;
-    background:
-      radial-gradient(ellipse 900px 700px at 18% 8%, rgba(124,154,143,0.35), transparent 60%),
-      radial-gradient(ellipse 800px 900px at 85% 30%, rgba(46,90,76,0.30), transparent 55%),
-      radial-gradient(ellipse 1000px 800px at 50% 100%, rgba(38,51,46,0.55), transparent 60%),
-      linear-gradient(160deg, var(--backdrop-1), var(--backdrop-2) 55%, var(--backdrop-1));
-    filter: blur(60px);
-    transform: scale(1.15);
-  }
+      .backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        background:
+          radial-gradient(
+            ellipse 900px 700px at 18% 8%,
+            rgba(124, 154, 143, 0.35),
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 800px 900px at 85% 30%,
+            rgba(46, 90, 76, 0.3),
+            transparent 55%
+          ),
+          radial-gradient(
+            ellipse 1000px 800px at 50% 100%,
+            rgba(38, 51, 46, 0.55),
+            transparent 60%
+          ),
+          linear-gradient(
+            160deg,
+            var(--backdrop-1),
+            var(--backdrop-2) 55%,
+            var(--backdrop-1)
+          );
+        filter: blur(60px);
+        transform: scale(1.15);
+      }
 
-  .page{
-    position:relative;
-    width:100%;
-    max-width:700px;
-    background:var(--paper);
-    border-radius:6px;
-    padding:64px 56px 56px;
-    box-shadow:
-      0 2px 6px rgba(10,14,12,0.10),
-      0 20px 50px rgba(8,12,10,0.28),
-      0 60px 120px rgba(6,10,9,0.30);
-    animation: rise 700ms cubic-bezier(.22,.68,.35,1) both;
-  }
+      .page {
+        position: relative;
+        width: 100%;
+        max-width: none;
+        background: var(--paper);
+        border-radius: 0;
+        padding: 64px clamp(24px, 7vw, 88px) 56px;
+        box-shadow: none;
+        animation: rise 700ms cubic-bezier(0.22, 0.68, 0.35, 1) both;
+      }
 
-  @keyframes rise{
-    from{opacity:0; transform:translateY(14px) scale(0.985);}
-    to{opacity:1; transform:translateY(0) scale(1);}
-  }
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(14px) scale(0.985);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+      }
 
-  @media (prefers-reduced-motion: reduce){
-    .page{animation:none;}
-  }
+      @media (prefers-reduced-motion: reduce) {
+        .page {
+          animation: none;
+        }
+      }
 
-  /* ---------- Hero ---------- */
-  .hero{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    text-align:center;
-  }
+      /* ---------- Hero ---------- */
+      .hero {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
 
-  .portrait-frame{
-    width:148px;
-    height:174px;
-    padding:5px;
-    border:1px solid var(--paper-edge);
-    background:#fff;
-    box-shadow:0 1px 2px rgba(0,0,0,0.06);
-    position:relative;
-  }
-  .portrait{
-    width:100%;
-    height:100%;
-    object-fit:cover;
-    display:block;
-  }
+      .portrait-frame {
+        width: 148px;
+        height: 174px;
+        padding: 5px;
+        border: 1px solid var(--paper-edge);
+        background: #fff;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+        position: relative;
+      }
+      .portrait {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
 
-  /* Placeholder styling: shown automatically when an image fails to load */
-  .placeholder-box{
-    display:none;
-    width:100%;
-    height:100%;
-    flex-direction:column;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    border:1px dashed var(--paper-edge);
-    background:#FBFAF7;
-    color:var(--muted);
-    text-align:center;
-    padding:8px;
-  }
-  .img-missing .portrait,
-  .img-missing .cred-logo{display:none;}
-  .img-missing .placeholder-box{display:flex;}
-  .placeholder-box svg{width:22px;height:22px;stroke:var(--muted);opacity:0.8;}
-  .placeholder-box span{font-size:0.66rem;line-height:1.4;color:var(--muted);}
-  .placeholder-box code{
-    font-family:'Inter',sans-serif;
-    font-size:0.62rem;
-    background:var(--paper-edge);
-    color:var(--ink-soft);
-    padding:1px 5px;
-    border-radius:3px;
-  }
+      /* Placeholder styling: shown automatically when an image fails to load */
+      .placeholder-box {
+        display: none;
+        width: 100%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        border: 1px dashed var(--paper-edge);
+        background: #fbfaf7;
+        color: var(--muted);
+        text-align: center;
+        padding: 8px;
+      }
+      .img-missing .portrait,
+      .img-missing .cred-logo {
+        display: none;
+      }
+      .img-missing .placeholder-box {
+        display: flex;
+      }
+      .placeholder-box svg {
+        width: 22px;
+        height: 22px;
+        stroke: var(--muted);
+        opacity: 0.8;
+      }
+      .placeholder-box span {
+        font-size: 0.66rem;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+      .placeholder-box code {
+        font-family: "Inter", sans-serif;
+        font-size: 0.62rem;
+        background: var(--paper-edge);
+        color: var(--ink-soft);
+        padding: 1px 5px;
+        border-radius: 3px;
+      }
 
-  .name{
-    font-family:'Spectral', Georgia, serif;
-    font-weight:500;
-    font-size:2.5rem;
-    letter-spacing:0.01em;
-    margin:22px 0 4px;
-    color:var(--ink);
-  }
+      .name {
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 500;
+        font-size: 2.5rem;
+        letter-spacing: 0.01em;
+        margin: 22px 0 4px;
+        color: var(--ink);
+      }
 
-  .role{
-    font-size:0.98rem;
-    color:var(--accent);
-    font-weight:500;
-    margin:0 0 22px;
-    font-family:'Spectral', Georgia, serif;
-    font-style:italic;
-  }
+      .role {
+        font-size: 0.98rem;
+        color: var(--accent);
+        font-weight: 500;
+        margin: 0 0 22px;
+        font-family: "Spectral", Georgia, serif;
+        font-style: italic;
+      }
 
-  .contact{
-    list-style:none;
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:6px 24px;
-    padding:0;
-    margin:0 0 34px;
-  }
-  .contact li{
-    display:flex;
-    align-items:center;
-    gap:6px;
-    font-size:0.86rem;
-    color:var(--ink-soft);
-  }
-  .contact svg{width:14px;height:14px;flex:none;stroke:var(--ink-soft);}
-  .contact a{color:var(--ink-soft);text-decoration:none;}
-  .contact a:hover{color:var(--accent);}
+      .contact {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 6px 24px;
+        padding: 0;
+        margin: 0 0 34px;
+      }
+      .contact li {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.86rem;
+        color: var(--ink-soft);
+      }
+      .contact svg {
+        width: 14px;
+        height: 14px;
+        flex: none;
+        stroke: var(--ink-soft);
+      }
+      .contact a {
+        color: var(--ink-soft);
+        text-decoration: none;
+      }
+      .contact a:hover {
+        color: var(--accent);
+      }
 
-  .credentials{
-    display:flex;
-    justify-content:center;
-    gap:56px;
-    width:100%;
-    padding-top:30px;
-    border-top:1px solid var(--paper-edge);
-  }
-  .credential{
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-  }
-  .cred-logo-frame{
-    position:relative;
-    width:104px;
-    height:40px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-  }
-  .cred-logo{
-    max-width:104px;
-    max-height:34px;
-    width:auto;
-    height:auto;
-    object-fit:contain;
-    opacity:0.94;
-  }
-  .cred-logo-frame .placeholder-box{
-    border-radius:3px;
-  }
-  .cred-caption{
-    margin:0;
-    font-size:0.72rem;
-    letter-spacing:0.02em;
-    color:var(--muted);
-  }
+      .credentials {
+        display: flex;
+        justify-content: center;
+        gap: 56px;
+        width: 100%;
+        padding-top: 30px;
+        border-top: 1px solid var(--paper-edge);
+      }
+      .credential {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .cred-logo-frame {
+        position: relative;
+        width: 104px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .cred-logo {
+        max-width: 104px;
+        max-height: 34px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        opacity: 0.94;
+      }
+      .cred-logo-frame .placeholder-box {
+        border-radius: 3px;
+      }
+      .cred-caption {
+        margin: 0;
+        font-size: 0.72rem;
+        letter-spacing: 0.02em;
+        color: var(--muted);
+      }
 
-  /* ---------- Rule ---------- */
-  .rule{
-    height:1px;
-    background:var(--paper-edge);
-    margin:40px 0;
-  }
+      /* ---------- Rule ---------- */
+      .rule {
+        height: 1px;
+        background: var(--paper-edge);
+        margin: 40px 0;
+      }
 
-  /* ---------- Sections ---------- */
-  .block h2{
-    font-family:'Spectral', Georgia, serif;
-    font-weight:500;
-    font-size:1.28rem;
-    margin:0 0 18px;
-    color:var(--ink);
-  }
-  .block p{
-    margin:0;
-    font-size:0.95rem;
-    line-height:1.7;
-    color:var(--ink-soft);
-    max-width:62ch;
-  }
+      /* ---------- Sections ---------- */
+      .block h2 {
+        font-family: "Spectral", Georgia, serif;
+        font-weight: 500;
+        font-size: 1.28rem;
+        margin: 0 0 18px;
+        color: var(--ink);
+      }
+      .block p {
+        margin: 0;
+        font-size: 0.95rem;
+        line-height: 1.7;
+        color: var(--ink-soft);
+        max-width: 62ch;
+      }
 
-  /* Timeline entries (Experience, Education) */
-  .timeline{
-    position:relative;
-  }
-  .entry{
-    position:relative;
-    padding-left:22px;
-    margin-bottom:24px;
-  }
-  .entry:last-child{margin-bottom:0;}
-  .entry::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:6px;
-    width:7px;
-    height:7px;
-    border-radius:50%;
-    background:var(--accent);
-  }
-  .entry::after{
-    content:"";
-    position:absolute;
-    left:3px;
-    top:16px;
-    bottom:-24px;
-    width:1px;
-    background:var(--paper-edge);
-  }
-  .entry:last-child::after{display:none;}
+      /* Timeline entries (Experience, Education) */
+      .timeline {
+        position: relative;
+      }
+      .entry {
+        position: relative;
+        padding-left: 22px;
+        margin-bottom: 24px;
+      }
+      .entry:last-child {
+        margin-bottom: 0;
+      }
+      .entry::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 6px;
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+      }
+      .entry::after {
+        content: "";
+        position: absolute;
+        left: 3px;
+        top: 16px;
+        bottom: -24px;
+        width: 1px;
+        background: var(--paper-edge);
+      }
+      .entry:last-child::after {
+        display: none;
+      }
 
-  .entry-head{
-    display:flex;
-    justify-content:space-between;
-    align-items:baseline;
-    gap:16px;
-    flex-wrap:wrap;
-  }
-  .entry-title{
-    font-weight:600;
-    font-size:0.98rem;
-    color:var(--ink);
-  }
-  .entry-date{
-    font-size:0.78rem;
-    color:var(--muted);
-    white-space:nowrap;
-  }
-  .entry-org{
-    font-style:italic;
-    font-size:0.86rem;
-    color:var(--accent);
-    margin:3px 0 6px;
-    font-family:'Spectral', Georgia, serif;
-  }
-  .entry-desc{
-    font-size:0.88rem;
-    line-height:1.6;
-    color:var(--ink-soft);
-    margin:0;
-    max-width:58ch;
-  }
-  .entry-meta{
-    font-size:0.8rem;
-    color:var(--muted);
-    margin:2px 0 0;
-  }
+      .entry-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        gap: 16px;
+        flex-wrap: wrap;
+      }
+      .entry-title {
+        font-weight: 600;
+        font-size: 0.98rem;
+        color: var(--ink);
+      }
+      .entry-date {
+        font-size: 0.78rem;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .entry-org {
+        font-style: italic;
+        font-size: 0.86rem;
+        color: var(--accent);
+        margin: 3px 0 6px;
+        font-family: "Spectral", Georgia, serif;
+      }
+      .entry-desc {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--ink-soft);
+        margin: 0;
+        max-width: 58ch;
+      }
+      .entry-meta {
+        font-size: 0.8rem;
+        color: var(--muted);
+        margin: 2px 0 0;
+      }
 
-  /* Tags (Skills, Languages, Hobbies) */
-  .tags{
-    display:flex;
-    flex-wrap:wrap;
-    gap:9px;
-  }
-  .tag{
-    font-size:0.78rem;
-    color:var(--ink-soft);
-    border:1px solid var(--paper-edge);
-    padding:6px 12px;
-    border-radius:3px;
-  }
+      /* Tags (Skills, Languages, Hobbies) */
+      .tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 9px;
+      }
+      .tag {
+        font-size: 0.78rem;
+        color: var(--ink-soft);
+        border: 1px solid var(--paper-edge);
+        padding: 6px 12px;
+        border-radius: 3px;
+      }
 
-  @media (max-width:560px){
-    body{padding:32px 12px 64px;}
-    .page{padding:44px 24px 40px;}
-    .name{font-size:2rem;}
-    .credentials{gap:32px;}
-    .entry-head{flex-direction:column;gap:2px;}
-  }
+      @media (max-width: 560px) {
+        .page {
+          padding: 44px 20px 40px;
+        }
+        .name {
+          font-size: 2rem;
+        }
+        .credentials {
+          gap: 32px;
+        }
+        .entry-head {
+          flex-direction: column;
+          gap: 2px;
+        }
+      }
 
-  a{outline-offset:3px;}
-  a:focus-visible{outline:2px solid var(--accent);}
-</style>
-</head>
-<body>
+      a {
+        outline-offset: 3px;
+      }
+      a:focus-visible {
+        outline: 2px solid var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="backdrop"></div>
 
-<div class="backdrop"></div>
-
-<main class="page">
-
-  <header class="hero">
-    <div class="portrait-frame" id="portraitFrame">
-      <img class="portrait" src="profile.jpg" alt="Portrait of Muhammad Nizakat"
-        onerror="this.parentElement.classList.add('img-missing')">
-      <div class="placeholder-box">
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5"/></svg>
-        <span>Add photo<br><code>profile.jpg</code></span>
-      </div>
-    </div>
-
-    <h1 class="name">Muhammad Nizakat</h1>
-    <p class="role">Data Entry Expert</p>
-
-    <ul class="contact">
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.3"/></svg>
-        Lodhran
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6.5 12 13l8.5-6.5"/></svg>
-        <a href="mailto:chnizakat038@gmail.com">chnizakat038@gmail.com</a>
-      </li>
-      <li>
-        <svg viewBox="0 0 24 24" fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.6 21 3 12.4 3 2.8c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"/></svg>
-        <a href="tel:+923067415436">0306-7415436</a>
-      </li>
-    </ul>
-
-    <div class="credentials">
-      <div class="credential">
-        <div class="cred-logo-frame">
-          <a href="https://ticer.pk/"><img class="cred-logo" src="ticer.png" alt="Data Entry Lead Generation logo"
-            onerror="this.parentElement.classList.add('img-missing')"></a>
+    <main class="page">
+      <header class="hero">
+        <div class="portrait-frame" id="portraitFrame">
+          <img
+            class="portrait"
+            src="profile.jpg"
+            alt="Portrait of Muhammad Nizakat"
+            onerror="this.parentElement.classList.add('img-missing')"
+          />
           <div class="placeholder-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/></svg>
-            <span>Add logo<br><code>logo1.png</code></span>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="1.5"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 20c0-4 3.6-6.5 8-6.5s8 2.5 8 6.5" />
+            </svg>
+            <span>Add photo<br /><code>profile.jpg</code></span>
           </div>
         </div>
-        <p class="cred-caption">MS Office · 2024</p>
-      </div>
 
-      <div class="credential">
-        <div class="cred-logo-frame">
-          <a href="https://farmevo.ai/"><img class="cred-logo" src="farmevo.png"
-            onerror="this.parentElement.classList.add('img-missing')"></a>
-          <div class="placeholder-box">
-            <svg viewBox="0 0 24 24" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="12" rx="1.5"/><path d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"/></svg>
-            <span>Add logo<br><code>logo2.png</code></span>
+        <h1 class="name">Muhammad Nizakat</h1>
+        <p class="role">Data Entry Expert</p>
+
+        <ul class="contact">
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"
+              />
+              <circle cx="12" cy="9.5" r="2.3" />
+            </svg>
+            Lodhran
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <rect x="3" y="5" width="18" height="14" rx="1.5" />
+              <path d="M3.5 6.5 12 13l8.5-6.5" />
+            </svg>
+            <a href="mailto:chnizakat038@gmail.com">chnizakat038@gmail.com</a>
+          </li>
+          <li>
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke-width="1.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path
+                d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1.1-.3 1.2.4 2.5.6 3.8.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1C11.6 21 3 12.4 3 2.8c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.6.6 3.8.1.4 0 .8-.3 1.1L6.6 10.8z"
+              />
+            </svg>
+            <a href="tel:+923067415436">0306-7415436</a>
+          </li>
+        </ul>
+
+        <div class="credentials">
+          <div class="credential">
+            <div class="cred-logo-frame">
+              <a href="https://ticer.pk/"
+                ><img
+                  class="cred-logo"
+                  src="ticer.png"
+                  alt="Data Entry Lead Generation logo"
+                  onerror="this.parentElement.classList.add('img-missing')"
+              /></a>
+              <div class="placeholder-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="7" width="18" height="12" rx="1.5" />
+                  <path
+                    d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"
+                  />
+                </svg>
+                <span>Add logo<br /><code>logo1.png</code></span>
+              </div>
+            </div>
+            <p class="cred-caption">MS Office · 2024</p>
+          </div>
+
+          <div class="credential">
+            <div class="cred-logo-frame">
+              <a href="https://farmevo.ai/"
+                ><img
+                  class="cred-logo"
+                  src="farmevo.png"
+                  onerror="this.parentElement.classList.add('img-missing')"
+              /></a>
+              <div class="placeholder-box">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="3" y="7" width="18" height="12" rx="1.5" />
+                  <path
+                    d="M8 7V5.5A1.5 1.5 0 0 1 9.5 4h5A1.5 1.5 0 0 1 16 5.5V7"
+                  />
+                </svg>
+                <span>Add logo<br /><code>logo2.png</code></span>
+              </div>
+            </div>
+            <p class="cred-caption">QA Associate · JULY 2026</p>
           </div>
         </div>
-        <p class="cred-caption">QA Associate · JULY 2026</p>
-      </div>
-    </div>
-  </header>
+      </header>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block">
-    <h2>Objective</h2>
-    <p>Computer Science graduate with a strong grip on MS Office, documentation, and digital marketing. Combines academic knowledge with practical skills in customer dealing and data management, aiming to deliver high-quality performance in a professional work environment.</p>
-  </section>
+      <section class="block">
+        <h2>Objective</h2>
+        <p>
+          Computer Science graduate with a strong grip on MS Office,
+          documentation, and digital marketing. Combines academic knowledge with
+          practical skills in customer dealing and data management, aiming to
+          deliver high-quality performance in a professional work environment.
+        </p>
+      </section>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block timeline">
-    <h2>Experience</h2>
+      <section class="block timeline">
+        <h2>Experience</h2>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Data Entry Lead Generation</span>
-        <span class="entry-date">2 Years</span>
-      </div>
-    </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Data Entry Lead Generation</span>
+            <span class="entry-date">2 Years</span>
+          </div>
+        </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Oracle</span>
-        <span class="entry-date">1 Year</span>
-      </div>
-    </div>
-  </section>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Oracle</span>
+            <span class="entry-date">1 Year</span>
+          </div>
+        </div>
+      </section>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block timeline">
-    <h2>Education</h2>
+      <section class="block timeline">
+        <h2>Education</h2>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Matriculation (Science)</span>
-        <span class="entry-date">2019 – 2021</span>
-      </div>
-      <p class="entry-org">Government High School Wahi Ali, Lodhran</p>
-      <p class="entry-meta">677 marks out of 1100</p>
-    </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Matriculation (Science)</span>
+            <span class="entry-date">2019 – 2021</span>
+          </div>
+          <p class="entry-org">Government High School Wahi Ali, Lodhran</p>
+          <p class="entry-meta">677 marks out of 1100</p>
+        </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">Intermediate (I.C.S)</span>
-        <span class="entry-date">2021 – 2023</span>
-      </div>
-      <p class="entry-meta">654 marks out of 1100</p>
-    </div>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">Intermediate (I.C.S)</span>
+            <span class="entry-date">2021 – 2023</span>
+          </div>
+          <p class="entry-meta">654 marks out of 1100</p>
+        </div>
 
-    <div class="entry">
-      <div class="entry-head">
-        <span class="entry-title">ADP Program (Computer Science)</span>
-        <span class="entry-date">2023 – 2025</span>
-      </div>
-      <p class="entry-org">Government Graduate College, Lodhran</p>
-    </div>
-  </section>
+        <div class="entry">
+          <div class="entry-head">
+            <span class="entry-title">ADP Program (Computer Science)</span>
+            <span class="entry-date">2023 – 2025</span>
+          </div>
+          <p class="entry-org">Government Graduate College, Lodhran</p>
+        </div>
+      </section>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block">
-    <h2>Skills</h2>
-    <div class="tags">
-      <span class="tag">MS Office</span>
-      <span class="tag">Digital Marketing</span>
-      <span class="tag">Email Handling</span>
-    </div>
-  </section>
+      <section class="block">
+        <h2>Skills</h2>
+        <div class="tags">
+          <span class="tag">MS Office</span>
+          <span class="tag">Digital Marketing</span>
+          <span class="tag">Email Handling</span>
+        </div>
+      </section>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block">
-    <h2>Languages</h2>
-    <div class="tags">
-      <span class="tag">Urdu</span>
-      <span class="tag">English</span>
-      <span class="tag">Saraiki</span>
-      <span class="tag">Punjabi</span>
-    </div>
-  </section>
+      <section class="block">
+        <h2>Languages</h2>
+        <div class="tags">
+          <span class="tag">Urdu</span>
+          <span class="tag">English</span>
+          <span class="tag">Saraiki</span>
+          <span class="tag">Punjabi</span>
+        </div>
+      </section>
 
-  <div class="rule"></div>
+      <div class="rule"></div>
 
-  <section class="block">
-    <h2>Hobbies</h2>
-    <div class="tags">
-      <span class="tag">Reciting the Holy Quran</span>
-    </div>
-  </section>
-
-</main>
-</body>
+      <section class="block">
+        <h2>Hobbies</h2>
+        <div class="tags">
+          <span class="tag">Reciting the Holy Quran</span>
+        </div>
+      </section>
+    </main>
+  </body>
 </html>
